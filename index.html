@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Judgment Parser (EN/BN)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Judgment Parser (English &amp; Bengali)</h1>
+    <p class="note">Upload a judgment file or paste text, then extract structured fields using OpenAI.</p>
+
+    <section class="panel">
+      <h2>OpenAI Connection</h2>
+      <div class="grid two">
+        <label>
+          OpenAI API Key
+          <input type="password" id="apiKey" placeholder="sk-..." />
+        </label>
+        <label>
+          Model
+          <input type="text" id="model" value="gpt-4.1-mini" />
+        </label>
+      </div>
+      <small>For security, your key is kept only in browser memory and never stored.</small>
+    </section>
+
+    <section class="panel">
+      <h2>Upload Judgment</h2>
+      <input type="file" id="fileInput" accept=".txt,.md,.html,.htm,.doc,.docx,.pdf" />
+      <label>
+        Or paste judgment text
+        <textarea id="manualText" rows="8" placeholder="Paste English/Bengali judgment text here..."></textarea>
+      </label>
+      <div class="actions">
+        <button id="parseBtn">Parse &amp; Save</button>
+        <button id="downloadBtn">Download Excel</button>
+        <button id="clearBtn" class="danger">Clear Data</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Extracted Information</h2>
+      <div class="result-grid">
+        <div class="box"><strong>Court</strong><p id="court">N/A</p></div>
+        <div class="box"><strong>Parties</strong><p id="parties">N/A</p></div>
+        <div class="box"><strong>Date of Judgment</strong><p id="date">N/A</p></div>
+        <div class="box"><strong>Summary of Facts (50–75 words)</strong><p id="facts">N/A</p></div>
+        <div class="box"><strong>Ratio Decidendi (max 150 words)</strong><p id="ratio">N/A</p></div>
+        <div class="box"><strong>Obiter / Other Legal Points (max 150 words)</strong><p id="obiter">N/A</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Saved Entries</h2>
+      <table id="entriesTable">
+        <thead>
+          <tr>
+            <th>Serial</th><th>Court</th><th>Parties</th><th>Date</th><th>Facts</th><th>Ratio</th><th>Obiter</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
